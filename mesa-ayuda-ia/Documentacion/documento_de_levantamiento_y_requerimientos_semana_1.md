@@ -2,12 +2,11 @@
 
 **Proyecto:** Agente de Inteligencia Artificial Local para la Gestión de Mesa de Ayuda  
 **Fase:** Fase 0 – Levantamiento y diseño (Semana 1: Levantamiento y requerimientos)  
-**Organización / Área:** [Nombre de la institución o empresa] – Área de Soporte Tecnológico  
+**Organización / Área:** RED NACIONAL DE FINANZAS POPULARES Y 
+SOLIDARIAS DEL ECUADOR RENAFIPSE – Área de Soporte Tecnológico  
 **Equipo de desarrollo:**  
-* **Frontend:** [Tu nombre]  
-* **Backend:** [Nombre de tu compañero]  
-**Supervisión / Tutoría:** [Nombre del responsable técnico / docente tutor]  
-**Fecha:** [Fecha de entrega, ej. 11 de diciembre de 2026]  
+* **Frontend:** Bryam Paul Villalva Flores.  
+* **Backend:** Julian Marcelo Zuñiga Durazno.  
 
 ---
 
