@@ -5,7 +5,8 @@ import {
   Settings,
   Users,
   ChartNoAxesColumn,
-  Sparkles,
+  ClipboardCheck,
+  Headset,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
@@ -21,10 +22,10 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="brand">
-        <div className="brand-mark"><Sparkles size={21} strokeWidth={2.2} /></div>
+        <div className="brand-mark"><Headset size={21} strokeWidth={2} /></div>
         <div className="brand-copy">
           <strong>Mesa de Ayuda</strong>
-          <span>INTELIGENCIA ARTIFICIAL</span>
+          <span>SERVICIO Y SOPORTE TI</span>
         </div>
       </div>
 
@@ -33,6 +34,10 @@ export default function Sidebar() {
         <NavLink to="/" end className={({ isActive }) => `nav-item${isActive ? " active" : ""}`}>
           <LayoutDashboard size={18} />
           <span>Dashboard</span>
+        </NavLink>
+        <NavLink to="/prototipo" className={({ isActive }) => `nav-item${isActive ? " active" : ""}`}>
+          <ClipboardCheck size={18} />
+          <span>Prototipo Semana 1</span>
         </NavLink>
         {futureItems.map(({ label, icon: Icon }) => (
           <div className="nav-item disabled" key={label} aria-disabled="true" title="Próximamente">

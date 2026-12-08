@@ -24,9 +24,9 @@ import StatCard from "../components/StatCard";
 import { fetchDashboardStats } from "../services/api";
 
 const statusLabels = { open: "Abiertos", in_progress: "En proceso", resolved: "Resueltos", pending: "Pendientes" };
-const priorityLabels = { urgent: "Urgente", high: "Alta", medium: "Media", low: "Baja" };
-const statusColors = ["#4c7cf3", "#f0a43a", "#35ad7b", "#94a3b8"];
-const priorityColors = ["#ec6b69", "#f0a43a", "#4c7cf3", "#35ad7b"];
+const priorityLabels = { urgent: "P1", high: "P2", medium: "P3", low: "P4" };
+const statusColors = ["#1d4ed8", "#a16207", "#047857", "#64748b"];
+const priorityColors = ["#991b1b", "#a16207", "#1d4ed8", "#64748b"];
 const formatTooltip = (value) => [`${value} tickets`, "Cantidad"];
 
 function LoadingDashboard() {
@@ -62,7 +62,7 @@ export default function Dashboard() {
       <div className="welcome-row">
         <div>
           <p className="welcome-kicker">VISTA GENERAL</p>
-          <h2>Hola, Administrador <span>✦</span></h2>
+          <h2>Hola, Administrador</h2>
           <p className="welcome-copy">Aquí tienes el resumen de actividad de tu mesa de ayuda.</p>
         </div>
         <button type="button" className="refresh-button" onClick={loadStats} disabled={loading}>
@@ -119,10 +119,10 @@ export default function Dashboard() {
                   <div className="priority-chart">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={stats.tickets_by_priority.map((item) => ({ ...item, label: priorityLabels[item.name] || item.name }))} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                        <CartesianGrid stroke="#edf0f5" vertical={false} />
-                        <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#8290a5", fontSize: 12 }} dy={10} />
-                        <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#8290a5", fontSize: 11 }} />
-                        <Tooltip formatter={formatTooltip} cursor={{ fill: "#f6f8fc" }} />
+                        <CartesianGrid stroke="#d1d5db" vertical={false} />
+                        <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#475569", fontSize: 13 }} dy={10} />
+                        <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#475569", fontSize: 13 }} />
+                        <Tooltip formatter={formatTooltip} cursor={{ fill: "#f3f4f6" }} />
                         <Bar dataKey="value" name="Tickets" radius={[5, 5, 0, 0]} maxBarSize={38}>
                           {stats.tickets_by_priority.map((item, index) => <Cell key={item.name} fill={priorityColors[index % priorityColors.length]} />)}
                         </Bar>
@@ -136,11 +136,11 @@ export default function Dashboard() {
                   <div className="weekly-chart">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={stats.tickets_created_last_seven_days} margin={{ top: 12, right: 8, left: -20, bottom: 0 }}>
-                        <CartesianGrid stroke="#edf0f5" vertical={false} />
-                        <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#8290a5", fontSize: 11 }} dy={10} />
-                        <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#8290a5", fontSize: 11 }} />
-                        <Tooltip formatter={formatTooltip} cursor={{ fill: "#f6f8fc" }} />
-                        <Bar dataKey="total" name="Tickets" fill="#4c7cf3" radius={[5, 5, 0, 0]} maxBarSize={42} />
+                        <CartesianGrid stroke="#d1d5db" vertical={false} />
+                        <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#475569", fontSize: 13 }} dy={10} />
+                        <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#475569", fontSize: 13 }} />
+                        <Tooltip formatter={formatTooltip} cursor={{ fill: "#f3f4f6" }} />
+                        <Bar dataKey="total" name="Tickets" fill="#1d4ed8" radius={[4, 4, 0, 0]} maxBarSize={42} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

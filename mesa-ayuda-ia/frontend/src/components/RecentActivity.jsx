@@ -1,12 +1,10 @@
-import { ArrowUpRight } from "lucide-react";
-
 const statusNames = {
   open: "Abierto",
   in_progress: "En proceso",
   resolved: "Resuelto",
   pending: "Pendiente",
 };
-const priorityNames = { urgent: "Urgente", high: "Alta", medium: "Media", low: "Baja" };
+const priorityNames = { urgent: "P1", high: "P2", medium: "P3", low: "P4" };
 
 function formatDate(value) {
   return new Intl.DateTimeFormat("es-ES", {
@@ -33,17 +31,17 @@ export default function RecentActivity({ items }) {
         <div className="table-scroll">
           <table>
             <thead>
-              <tr><th>Ticket</th><th>Asunto</th><th>Estado</th><th>Prioridad</th><th>Creado</th><th /></tr>
+              <tr><th>ID</th><th>Asunto y solicitante</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Última actualización</th></tr>
             </thead>
             <tbody>
               {items.map((item) => (
                 <tr key={item.ticket_number}>
                   <td><span className="ticket-number">{item.ticket_number}</span></td>
-                  <td><span className="ticket-subject">{item.subject}</span></td>
-                  <td><span className={`status-pill status-${item.status}`}><i />{statusNames[item.status] || item.status}</span></td>
+                  <td><span className="ticket-subject">{item.subject}</span><small className="table-requester">Solicitante no disponible</small></td>
+                  <td>{item.category || "—"}</td>
                   <td><span className={`priority-label priority-${item.priority}`}>{priorityNames[item.priority] || item.priority}</span></td>
-                  <td className="date-cell">{formatDate(item.created_at)}</td>
-                  <td><ArrowUpRight size={15} className="row-arrow" /></td>
+                  <td><span className={`status-pill status-${item.status}`}><i />{statusNames[item.status] || item.status}</span></td>
+                  <td className="date-cell">{item.updated_at ? formatDate(item.updated_at) : "—"}</td>
                 </tr>
               ))}
             </tbody>
