@@ -9,7 +9,13 @@ from app.modules.auth.presentation.schemas import (
     TokenResponse,
 )
 from app.modules.users.infrastructure.repository import UserRepository
+from app.modules.auth.application.dependencies import (
+    get_current_user,
+)
 
+from app.modules.auth.presentation.schemas import (
+    CurrentUserResponse,
+)
 router = APIRouter(
     prefix="/auth",
     tags=["Authentication"]
@@ -47,4 +53,21 @@ def login(
     return TokenResponse(
         access_token=access_token,
         token_type="bearer"
+    )
+
+@router.get(
+    "/me",
+    response_model=CurrentUserResponse
+)
+def get_me(
+    current_user=Depends(
+        get_current_user
+    )
+):
+
+    return CurrentUserResponse(
+        id=current_user.id,
+        first_name=current_user.first_name,
+        last_name=current_user.last_name,
+        email=current_user.email
     )

@@ -17,9 +17,12 @@ Estado:
 ```text
 FASE 1: INFRAESTRUCTURA ✅
 FASE 2: RBAC ✅
-FASE 3: AUTH (PARCIAL) ✅
-FASE 4: USERS ⏳
-FASE 5: TICKETS ⏳
+FASE 3: AUTH ✅
+FASE 4: USERS ✅
+FASE 5: ROLES ✅
+FASE 6: PERMISSIONS ✅
+FASE 7: USER_ROLES ✅
+FASE 8: TICKETS ⏳
 ```
 
 ---
@@ -139,15 +142,13 @@ baf82899b0a0 (head)
 
 ## Tablas creadas
 
+```text
 users
-
 roles
-
 permissions
-
 user_roles
-
 role_permissions
+```
 
 ---
 
@@ -196,9 +197,9 @@ Campos:
 
 Relación N:M
 
-users
-↔
-roles
+```text
+users ↔ roles
+```
 
 ---
 
@@ -206,9 +207,9 @@ roles
 
 Relación N:M
 
-roles
-↔
-permissions
+```text
+roles ↔ permissions
+```
 
 ---
 
@@ -239,6 +240,7 @@ Implementado:
 
 ```python
 create_access_token()
+decode_access_token()
 ```
 
 Algoritmo:
@@ -286,6 +288,10 @@ Cambiar en ambiente productivo.
 
 # Auth Module
 
+Estado:
+
+✅ COMPLETADO MVP
+
 ## Schemas
 
 Implementados:
@@ -311,19 +317,45 @@ Métodos:
 ```python
 get_by_email()
 get_by_id()
+get_all()
+
+create_user()
+update_user()
+save()
+
+email_exists()
+
+create_role()
+get_all_roles()
+role_exists()
+get_role_by_id()
+
+create_permission()
+get_all_permissions()
+permission_exists()
+
+assign_role()
+remove_role()
+
+has_role()
+get_user_role()
 ```
 
 ---
 
-## Service
+## Services
 
-Implementado:
+Implementados:
 
 ```python
 AuthService
+UserService
+RoleService
+PermissionService
+UserRoleService
 ```
 
-Método:
+### AuthService
 
 ```python
 login()
@@ -336,11 +368,41 @@ Valida:
 - Password correcta
 - Generación JWT
 
+### UserService
+
+```python
+create_user()
+get_all_users()
+get_user_by_id()
+update_user()
+activate_user()
+deactivate_user()
+```
+
+### RoleService
+
+```python
+create_role()
+get_all_roles()
+```
+
+### PermissionService
+
+```python
+create_permission()
+get_all_permissions()
+```
+
+### UserRoleService
+
+```python
+assign_role()
+remove_role()
+```
+
 ---
 
 ## Router
-
-Endpoints implementados:
 
 ### Health
 
@@ -386,6 +448,315 @@ Probado exitosamente desde Swagger.
 
 ---
 
+### Current User
+
+```http
+GET /auth/me
+```
+
+Estado:
+
+✅ Funcional
+
+Requiere:
+
+```text
+JWT válido
+```
+
+Respuesta:
+
+```json
+{
+  "id": 1,
+  "first_name": "System",
+  "last_name": "Administrator",
+  "email": "admin@helpdesk.com"
+}
+```
+
+Probado exitosamente utilizando Bearer Token desde Swagger.
+
+---
+
+### Dependencias Implementadas
+
+```python
+get_current_user()
+decode_access_token()
+```
+
+Estado:
+
+✅ Funcional
+
+Permiten proteger endpoints mediante JWT.
+
+---
+
+# Users Module
+
+Estado:
+
+✅ CRUD COMPLETADO
+
+## Endpoints Implementados
+
+### Crear Usuario
+
+```http
+POST /users
+```
+
+Estado:
+
+✅ Funcional
+
+Validaciones:
+
+✅ Email único
+
+✅ Hash automático de contraseña
+
+---
+
+### Listar Usuarios
+
+```http
+GET /users
+```
+
+Estado:
+
+✅ Funcional
+
+Retorna todos los usuarios registrados.
+
+---
+
+### Obtener Usuario
+
+```http
+GET /users/{id}
+```
+
+Estado:
+
+✅ Funcional
+
+Pruebas realizadas:
+
+✅ Usuario existente
+
+✅ Usuario inexistente
+
+Respuesta:
+
+```json
+{
+  "detail": "User not found"
+}
+```
+
+---
+
+### Actualizar Usuario
+
+```http
+PUT /users/{id}
+```
+
+Estado:
+
+✅ Funcional
+
+Prueba realizada:
+
+```json
+{
+  "first_name": "Julian Modificado",
+  "last_name": "Zuñiga Actualizado"
+}
+```
+
+Resultado:
+
+✅ Actualización persistida correctamente en PostgreSQL.
+
+---
+
+### Activar Usuario
+
+```http
+PATCH /users/{id}/activate
+```
+
+Estado:
+
+✅ Funcional
+
+---
+
+### Desactivar Usuario
+
+```http
+PATCH /users/{id}/deactivate
+```
+
+Estado:
+
+✅ Funcional
+
+---
+
+# Roles Module
+
+Estado:
+
+✅ COMPLETADO MVP
+
+### Crear Rol
+
+```http
+POST /users/roles
+```
+
+Estado:
+
+✅ Funcional
+
+Prueba realizada:
+
+```json
+{
+  "name": "SUPERVISOR",
+  "description": "Supervisor del área"
+}
+```
+
+Resultado:
+
+✅ Rol creado correctamente.
+
+---
+
+### Listar Roles
+
+```http
+GET /users/roles
+```
+
+Estado:
+
+✅ Funcional
+
+Resultado verificado en Swagger.
+
+---
+
+# Permissions Module
+
+Estado:
+
+✅ COMPLETADO MVP
+
+### Crear Permission
+
+```http
+POST /users/permissions
+```
+
+Estado:
+
+✅ Funcional
+
+Prueba realizada:
+
+```json
+{
+  "code": "TICKET_CREATE",
+  "description": "Crear tickets"
+}
+```
+
+Resultado:
+
+✅ Permission creada correctamente.
+
+---
+
+### Listar Permissions
+
+```http
+GET /users/permissions
+```
+
+Estado:
+
+✅ Funcional
+
+Resultado verificado en Swagger.
+
+---
+
+# UserRoles Module
+
+Estado:
+
+✅ COMPLETADO MVP
+
+### Asignar Rol a Usuario
+
+```http
+POST /users/{user_id}/roles/{role_id}
+```
+
+Prueba realizada:
+
+```http
+POST /users/2/roles/1
+```
+
+Resultado:
+
+```json
+{
+  "message": "Role assigned successfully"
+}
+```
+
+Estado:
+
+✅ Funcional
+
+---
+
+### Remover Rol de Usuario
+
+```http
+DELETE /users/{user_id}/roles/{role_id}
+```
+
+Prueba realizada:
+
+```http
+DELETE /users/2/roles/1
+```
+
+Resultado:
+
+```json
+{
+  "message": "Role removed successfully"
+}
+```
+
+Estado:
+
+✅ Funcional
+
+---
+
 # Pruebas Realizadas
 
 ## Infraestructura
@@ -404,9 +775,17 @@ Probado exitosamente desde Swagger.
 
 ✅ bcrypt
 
-✅ JWT
+✅ JWT Encode
+
+✅ JWT Decode
 
 ✅ Login
+
+✅ Current User
+
+✅ HTTPBearer
+
+✅ JWT Authentication
 
 ---
 
@@ -418,24 +797,71 @@ Probado exitosamente desde Swagger.
 
 ✅ Consulta Usuario
 
+✅ Creación de Usuarios
+
+✅ Actualización de Usuarios
+
+✅ Activación de Usuarios
+
+✅ Desactivación de Usuarios
+
+✅ Creación de Roles
+
+✅ Consulta de Roles
+
+✅ Creación de Permissions
+
+✅ Consulta de Permissions
+
+✅ Asignación de Roles
+
+✅ Remoción de Roles
+
+---
+
+# Cobertura Funcional Actual
+
+Completado:
+
+```text
+✅ Infraestructura
+✅ Base de Datos
+✅ Alembic
+✅ RBAC
+✅ Auth
+✅ CRUD Users
+✅ Roles
+✅ Permissions
+✅ UserRoles
+```
+
+Pendiente:
+
+```text
+⬜ RolePermissions
+
+⬜ Ticket Status
+⬜ Ticket Priorities
+⬜ Categories
+⬜ Tickets
+⬜ Comments
+⬜ History
+
+⬜ Dashboard
+
+⬜ AI
+⬜ Knowledge Base
+⬜ WhatsApp
+```
+
 ---
 
 # Pendientes Inmediatos
 
-## Auth
+## RolePermissions
 
-- GET /auth/me
-- get_current_user()
-- JWT Validation Dependency
-
----
-
-## Users
-
-- CRUD Users
-- CRUD Roles
-- CRUD Permissions
-- Asignación de Roles
+- Asignar permisos a roles
+- Remover permisos de roles
 
 ---
 
@@ -450,16 +876,74 @@ Probado exitosamente desde Swagger.
 
 ---
 
+## Dashboard
+
+- Estadísticas básicas
+- Tickets por estado
+- Tickets por prioridad
+
+---
+
 # Próximo Sprint
 
 Implementar:
 
 ```text
-GET /auth/me
-JWT Authentication Dependency
-Current User Resolver
+RolePermissions
+
+ticket_statuses
+ticket_priorities
+categories
+
+tickets
+ticket_comments
+ticket_history
 ```
 
 Objetivo:
 
-Permitir proteger cualquier endpoint del sistema mediante autenticación JWT.
+```text
+Completar RBAC e iniciar el núcleo principal del negocio mediante el módulo Tickets.
+```
+
+---
+
+# Estado Actual del Backend
+
+```text
+✅ Infraestructura        100%
+✅ Base de Datos         100%
+✅ Alembic               100%
+✅ Auth                  100%
+✅ Users                 100%
+✅ Roles                 100%
+✅ Permissions           100%
+✅ UserRoles             100%
+
+⏳ RolePermissions       Pendiente
+⏳ Tickets               Pendiente
+⏳ Dashboard             Pendiente
+⏳ IA                    Pendiente
+⏳ Knowledge Base        Pendiente
+⏳ WhatsApp              Pendiente
+```
+
+## Resumen Ejecutivo
+
+Actualmente el backend dispone de:
+
+```text
+✅ 3 endpoints Auth
+✅ 6 endpoints Users
+✅ 2 endpoints Roles
+✅ 2 endpoints Permissions
+✅ 2 endpoints UserRoles
+```
+
+Total implementado:
+
+```text
+15 endpoints funcionales
+```
+
+Toda la infraestructura, autenticación, usuarios, roles, permisos y asignación de roles ya está implementada, probada desde Swagger y funcionando correctamente sobre PostgreSQL.
